@@ -1,0 +1,42 @@
+{%- comment -%} Full cart page {%- endcomment -%}
+{% style %}
+  .cartpage{max-width:1000px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(18px,4vw,40px);}
+  .cartpage h1{font-size:clamp(30px,4vw,46px);color:var(--charcoal);margin-bottom:24px;}
+  .cartrow{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--grey-xlight);align-items:center;}
+  .cartrow img{width:90px;height:90px;border-radius:12px;object-fit:cover;}
+  .cartrow__body{flex:1;}
+  .cartrow__name{font-family:var(--font-display);font-size:22px;color:var(--charcoal);}
+  .cartrow__meta{font-size:12px;color:var(--grey);margin-top:3px;}
+  .cartpage__foot{display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-top:24px;}
+  .cartpage__subtotal{font-size:20px;}
+  .cartpage__subtotal strong{font-family:var(--font-display);font-size:28px;margin-left:10px;}
+{% endstyle %}
+<div class="cartpage">
+  <h1>Your Bag</h1>
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      {%- for item in cart.items -%}
+        <div class="cartrow">
+          <img src="{{ item.image | image_url: width: 180 }}" alt="{{ item.product.title | escape }}">
+          <div class="cartrow__body">
+            <a href="{{ item.url }}" class="cartrow__name">{{ item.product.title }}</a>
+            {%- if item.properties.size > 0 -%}<div class="cartrow__meta">{%- for prop in item.properties -%}{%- unless prop.last == blank -%}{{ prop.first }}: {{ prop.last }} · {%- endunless -%}{%- endfor -%}</div>{%- endif -%}
+            <div class="cartrow__meta">Qty {{ item.quantity }}</div>
+          </div>
+          <span style="font-weight:600;">{{ item.final_line_price | money }}</span>
+        </div>
+      {%- endfor -%}
+      <textarea name="note" rows="2" placeholder="Gift message (optional)…" style="width:100%;margin-top:18px;padding:12px;border:1px solid var(--grey-light);border-radius:10px;font-family:var(--font-body);">{{ cart.note }}</textarea>
+      <div class="cartpage__foot">
+        <div class="cartpage__subtotal">Subtotal <strong>{{ cart.total_price | money }}</strong></div>
+        <p style="font-size:12px;color:var(--grey);">Shipping & taxes calculated at checkout</p>
+        <button type="submit" name="checkout" class="btn btn--gold">Proceed to Checkout →</button>
+      </div>
+    </form>
+  {%- else -%}
+    <p style="color:var(--grey);">Your bag is empty. <a href="{{ routes.all_products_collection_url }}" style="color:var(--gold-dark);">Start shopping →</a></p>
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Cart page", "settings": [] }
+{% endschema %}

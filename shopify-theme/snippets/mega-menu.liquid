@@ -1,0 +1,33 @@
+{%- comment -%} Mega-menu panel used by the header's first nav item {%- endcomment -%}
+{%- liquid
+  assign col_handles = 'starter-kits,sacred-art,heritage' | split: ','
+-%}
+<div class="megamenu">
+  <div class="megamenu__inner">
+    {%- assign titles = 'Ritual Kits,Sacred Art,Heritage' | split: ',' -%}
+    {%- assign subs = 'Starter Kits|Gift Sets|Mom & Me,Ganesha Hoops|Deity Motifs|Lotus Mandala,Wall Hangings|Cushion Covers|Wall Art' | split: ',' -%}
+    {%- for h in col_handles -%}
+      {%- assign col = collections[h] -%}
+      <div class="megacol">
+        <a class="megacol__img" href="{% if col != blank %}{{ col.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">
+          {%- if col != blank and col.featured_image != blank -%}
+            <img src="{{ col.featured_image | image_url: width: 360 }}" alt="{{ col.title }}">
+          {%- elsif col != blank and col.products.first != blank -%}
+            <img src="{{ col.products.first.featured_image | image_url: width: 360 }}" alt="{{ col.title }}">
+          {%- endif -%}
+          <span class="megacol__overlay">{{ titles[forloop.index0] }} →</span>
+        </a>
+        <ul class="megacol__list">
+          {%- assign items = subs[forloop.index0] | split: '|' -%}
+          {%- for it in items -%}<li><a href="{% if col != blank %}{{ col.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">{{ it }}</a></li>{%- endfor -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+    <div class="megacol megacol--promo">
+      <p class="eyebrow">Can't decide?</p>
+      <p class="megacol__promo-h">Try the Gift Finder</p>
+      <p class="megacol__promo-t">Match a handmade gift by occasion &amp; budget in 20 seconds.</p>
+      <a class="btn btn--gold" href="{{ routes.root_url }}#GiftFinder">Find a Gift →</a>
+    </div>
+  </div>
+</div>

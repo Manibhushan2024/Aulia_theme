@@ -1,0 +1,22 @@
+{%- comment -%} Announcement / offer bar {%- endcomment -%}
+{% style %}
+  .announce{background:var(--ink-2);color:var(--gold-light);text-align:center;font-size:12.5px;letter-spacing:.02em;padding:9px 16px;}
+  .announce a{color:#fff;text-decoration:underline;text-underline-offset:2px;margin-left:8px;font-weight:600;}
+  .festive .announce{background:linear-gradient(90deg,#3a1f0a,#5a2e0e);color:#FFE9C7;}
+{% endstyle %}
+<div class="announce">
+  <span>{{ section.settings.text }}</span>
+  {%- if section.settings.link_text != blank -%}
+    <a href="{{ section.settings.link_url | default: '#' }}">{{ section.settings.link_text }}</a>
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "🎁 TODAY ONLY — Free Needle Set on orders ₹1,499+" },
+    { "type": "text", "id": "link_text", "label": "Link text", "default": "Claim Now →" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ]
+}
+{% endschema %}

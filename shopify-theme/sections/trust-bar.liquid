@@ -1,0 +1,44 @@
+{%- comment -%} Trust bar — icon row {%- endcomment -%}
+{% style %}
+  .trustbar{background:var(--white);border-bottom:1px solid var(--grey-xlight);}
+  .trustbar__inner{max-width:1280px;margin:0 auto;display:flex;justify-content:center;gap:clamp(16px,4vw,56px);flex-wrap:wrap;padding:16px 20px;}
+  .trustbar__item{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:var(--charcoal-mid);}
+  .trustbar__ic{color:var(--gold-dark);display:flex;}
+{% endstyle %}
+<div class="trustbar">
+  <div class="trustbar__inner">
+    {%- for block in section.blocks -%}
+      <div class="trustbar__item" {{ block.shopify_attributes }}>
+        <span class="trustbar__ic">{% render 'icon', name: block.settings.icon, size: 20 %}</span>{{ block.settings.text }}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Trust bar",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "truck",
+          "options": [
+            { "value": "truck", "label": "Truck" }, { "value": "heart", "label": "Heart" },
+            { "value": "shield", "label": "Shield" }, { "value": "refresh", "label": "Returns" },
+            { "value": "check", "label": "Check" } ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Ships in 24 hours" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    { "name": "Trust bar", "blocks": [
+      { "type": "item", "settings": { "icon": "truck", "text": "Ships in 24 hours" } },
+      { "type": "item", "settings": { "icon": "heart", "text": "Free gift-wrap ₹1,499+" } },
+      { "type": "item", "settings": { "icon": "refresh", "text": "7-day easy returns" } },
+      { "type": "item", "settings": { "icon": "shield", "text": "Handmade in India" } }
+    ] }
+  ]
+}
+{% endschema %}

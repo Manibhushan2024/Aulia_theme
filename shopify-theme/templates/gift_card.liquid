@@ -1,0 +1,10 @@
+{%- comment -%} Gift card {%- endcomment -%}
+<div style="max-width:480px;margin:0 auto;padding:clamp(40px,6vw,80px) 20px;text-align:center;">
+  <p class="eyebrow" style="color:var(--gold-dark);">{{ shop.name }}</p>
+  <h1 style="font-size:clamp(30px,4vw,46px);color:var(--charcoal);margin:10px 0 20px;">Your Gift Card</h1>
+  <div style="background:var(--ink-2);color:var(--gold-light);border-radius:20px;padding:32px;margin-bottom:24px;">
+    <div style="font-family:var(--font-display);font-size:48px;">{{ gift_card.balance | money }}</div>
+    <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-ed);margin-top:8px;">Gift Card Balance</div>
+  </div>
+  <p style="font-size:14px;color:var(--charcoal-mid);">Use code <strong>{{ gift_card.code }}</strong> at checkout.</p>
+</div>

@@ -1,0 +1,44 @@
+{%- comment -%} Our Story — Meet the Artisans {%- endcomment -%}
+{% style %}
+  .ourstory{background:var(--ink-2);padding:clamp(54px,8vw,110px) clamp(18px,4vw,40px);}
+  .ourstory__inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;}
+  .ourstory__head .eyebrow{color:var(--gold);}
+  .ourstory__title{font-size:clamp(30px,4vw,52px);line-height:1.08;color:#F5F1EA;margin:12px 0 18px;}
+  .ourstory__title em{font-style:italic;color:var(--gold-light);}
+  .ourstory__text{font-size:15.5px;line-height:1.8;color:var(--muted-ed);margin-bottom:22px;}
+  .ourstory__media{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 70px -34px rgba(0,0,0,.6);}
+  .ourstory__media img{width:100%;height:100%;object-fit:cover;}
+  .ourstory__badge{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.94);border-radius:16px;padding:12px 18px;display:flex;flex-direction:column;}
+  .ourstory__badge .n{font-family:var(--font-display);font-size:30px;color:var(--gold-dark);line-height:1;}
+  .ourstory__badge .l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);}
+  @media(max-width:860px){.ourstory__inner{grid-template-columns:1fr;}.ourstory__media{aspect-ratio:3/2;max-height:420px;}}
+{% endstyle %}
+<section class="ourstory">
+  <div class="ourstory__inner">
+    <div class="ourstory__media">
+      {%- if section.settings.image != blank -%}<img src="{{ section.settings.image | image_url: width: 720 }}" alt="Artisan at work">{%- else -%}<img src="{{ 'artisan-stitching.jpeg' | asset_url }}" alt="Artisan at work">{%- endif -%}
+      <div class="ourstory__badge"><span class="n">{{ section.settings.stat }}</span><span class="l">{{ section.settings.stat_label }}</span></div>
+    </div>
+    <div class="ourstory__head">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="ourstory__title">Made slowly, by women who<br><em>own the craft</em></h2>
+      <p class="ourstory__text">{{ section.settings.body }}</p>
+      <a class="btn btn--outline" style="color:var(--gold-light);border-color:rgba(201,169,110,.5);" href="{{ section.settings.cta_url | default: '#' }}">{{ section.settings.cta }} ↗</a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Our story",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our Story" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Sujni began in the courtyards of Bihar four centuries ago — women stitching old saris into quilts that told the stories of their lives. Aurilio works with a collective of 200+ of those women, paying fairly and crediting every maker." },
+    { "type": "text", "id": "stat", "label": "Badge number", "default": "200+" },
+    { "type": "text", "id": "stat_label", "label": "Badge label", "default": "artisan women" },
+    { "type": "text", "id": "cta", "label": "CTA", "default": "Meet the Artisans" },
+    { "type": "url", "id": "cta_url", "label": "CTA link" }
+  ],
+  "presets": [ { "name": "Our story" } ]
+}
+{% endschema %}

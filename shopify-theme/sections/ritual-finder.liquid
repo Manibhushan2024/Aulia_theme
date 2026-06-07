@@ -1,0 +1,70 @@
+{%- comment -%} Ritual finder — "Know Your Type" 4 persona cards {%- endcomment -%}
+{% style %}
+  .rfinder{background:var(--cream);padding:clamp(48px,7vw,90px) clamp(18px,4vw,40px);}
+  .rfinder__head{text-align:center;max-width:600px;margin:0 auto 36px;}
+  .rfinder__head .eyebrow{color:var(--gold-dark);}
+  .rfinder__head h2{font-size:clamp(28px,4vw,46px);color:var(--charcoal);margin:8px 0;}
+  .rfinder__head p{font-size:15px;color:var(--charcoal-mid);}
+  .rfinder__grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .rfcard{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;display:block;}
+  .rfcard img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+  .rfcard:hover img{transform:scale(1.06);}
+  .rfcard::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,12,4,.82),rgba(18,12,4,.1) 55%);}
+  .rfcard__body{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;}
+  .rfcard__num{font-family:var(--font-display);font-size:40px;color:var(--gold-light);opacity:.85;line-height:1;}
+  .rfcard__type{font-family:var(--font-display);font-size:22px;margin:4px 0 6px;}
+  .rfcard__desc{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.85);margin-bottom:12px;}
+  .rfcard__match{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-light);margin-bottom:10px;}
+  .rfcard__cta{font-size:12px;font-weight:600;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:9999px;padding:8px 14px;display:inline-block;width:max-content;}
+  .rfcard:hover .rfcard__cta{background:var(--gold);color:var(--charcoal);border-color:var(--gold);}
+  @media(max-width:1000px){.rfinder__grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:540px){.rfinder__grid{grid-template-columns:1fr;}}
+{% endstyle %}
+<section class="rfinder" id="story">
+  <div class="rfinder__head">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.subheading }}</p>
+  </div>
+  <div class="rfinder__grid">
+    {%- for block in section.blocks -%}
+      {%- assign col = collections[block.settings.collection] -%}
+      <a class="rfcard" href="{% if col != blank %}{{ col.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}<img src="{{ block.settings.image | image_url: width: 500 }}" alt="{{ block.settings.type }}" loading="lazy">{%- endif -%}
+        <div class="rfcard__body">
+          <span class="rfcard__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <span class="rfcard__type">{{ block.settings.type }}</span>
+          <span class="rfcard__desc">{{ block.settings.desc }}</span>
+          <span class="rfcard__match">Your match: {{ block.settings.match }}</span>
+          <span class="rfcard__cta">{{ block.settings.cta }} →</span>
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ritual finder",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Curated for You" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Know Your Type" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Every ritual is personal. Find yours in seconds." }
+  ],
+  "blocks": [
+    { "type": "persona", "name": "Persona", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "type", "label": "Type name", "default": "The Mindful Maker" },
+      { "type": "text", "id": "desc", "label": "Description", "default": "You want a hobby that slows you down." },
+      { "type": "text", "id": "match", "label": "Match", "default": "Ritual Kits" },
+      { "type": "text", "id": "cta", "label": "CTA", "default": "Start Stitching" },
+      { "type": "collection", "id": "collection", "label": "Links to collection" } ] }
+  ],
+  "max_blocks": 4,
+  "presets": [ { "name": "Ritual finder", "blocks": [
+    { "type": "persona", "settings": { "type": "The Mindful Maker", "desc": "You want a hobby that slows you down.", "match": "Ritual Kits", "cta": "Start Stitching" } },
+    { "type": "persona", "settings": { "type": "The Thoughtful Gifter", "desc": "You hate generic gifts.", "match": "Gift Sets", "cta": "Browse Gifts" } },
+    { "type": "persona", "settings": { "type": "The Heritage Lover", "desc": "Your home is your sanctuary.", "match": "Heritage Collection", "cta": "Decorate Your Space" } },
+    { "type": "persona", "settings": { "type": "The Sacred Seeker", "desc": "Your prayer room deserves art made with intention.", "match": "Sacred Collection", "cta": "Explore Sacred Art" } }
+  ] } ]
+}
+{% endschema %}

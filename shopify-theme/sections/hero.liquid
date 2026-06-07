@@ -1,0 +1,102 @@
+{%- comment -%} Hero — light editorial slideshow with floating cards + CTAs {%- endcomment -%}
+{% style %}
+  .hero{position:relative;overflow:hidden;background:
+    radial-gradient(110% 120% at 88% 0%, var(--sky-tint) 0%, transparent 55%),
+    radial-gradient(90% 100% at 0% 100%, var(--blush) 0%, transparent 55%),
+    linear-gradient(165deg,#FFFDF9 0%,#FBF6EE 60%,#F6EFE4 100%);}
+  .hero--light .hero__inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.02fr .98fr;
+    gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,5vw,72px) clamp(18px,4vw,40px);}
+  .hero__eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:20px;}
+  .hero__dot{width:7px;height:7px;border-radius:50%;background:var(--terracotta);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(196,122,85,.5);}50%{box-shadow:0 0 0 6px rgba(196,122,85,0);}}
+  .hero__hl{font-family:var(--font-display);font-weight:300;font-size:clamp(40px,5.6vw,82px);line-height:1.02;letter-spacing:-.015em;color:var(--charcoal);}
+  .hero__hl .a{font-style:italic;color:var(--gold-dark);}
+  .hero__hl .m{color:var(--grey);}
+  .hero__sub{font-size:16px;line-height:1.7;color:var(--charcoal-mid);max-width:440px;margin:22px 0 18px;}
+  .hero__cities{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--gold-dark);margin-bottom:26px;}
+  .hero__ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;}
+  .hero__trust{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--charcoal-mid);}
+  .hero__trust span{display:inline-flex;align-items:center;gap:6px;}
+  /* media */
+  .hero__media{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(80,50,20,.5);}
+  .hero__slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;}
+  .hero__slide.is-active{opacity:1;}
+  .hero__slide img{width:100%;height:100%;object-fit:cover;}
+  .hero__pill{position:absolute;z-index:3;background:rgba(255,253,249,.92);backdrop-filter:blur(8px);
+    border-radius:14px;padding:10px 15px;box-shadow:var(--shadow-md);font-size:12.5px;font-weight:600;color:var(--charcoal);}
+  .hero__pill--a{bottom:18px;left:18px;}
+  .hero__pill--b{top:18px;right:18px;}
+  .hero__badge{position:absolute;top:14px;left:14px;z-index:3;background:var(--charcoal);color:var(--gold-light);
+    font-size:11px;font-weight:600;padding:7px 13px;border-radius:9999px;}
+  @media(max-width:860px){.hero--light .hero__inner{grid-template-columns:1fr;}.hero__media{aspect-ratio:3/2;max-height:420px;}}
+{% endstyle %}
+
+<section class="hero hero--light" data-slideshow data-interval="{{ section.settings.interval | default: 5000 }}">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="hero__eyebrow"><span class="hero__dot"></span> {{ section.settings.eyebrow }}</p>
+      <h1 class="hero__hl">
+        <span>Some gifts</span><br>
+        <span class="a">end up in</span><br>
+        <span>a drawer.</span><br>
+        <span class="m">Ours don't.</span>
+      </h1>
+      <p class="hero__sub">{{ section.settings.subheading }}</p>
+      <p class="hero__cities">{{ section.settings.cities }}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--gold" href="{{ section.settings.cta1_url | default: '#product-grid' }}">{{ section.settings.cta1_text }} {%- if section.settings.cta1_price != blank %} <span class="pricetag">{{ section.settings.cta1_price }}</span>{% endif -%}</a>
+        <a class="btn btn--outline" href="{{ section.settings.cta2_url | default: '#product-grid' }}">{{ section.settings.cta2_text }}</a>
+      </div>
+      <div class="hero__trust">
+        <span>★ 4.9 avg</span><span>{% render 'icon', name: 'truck', size: 14 %} Ships in 24h</span><span>Made in India</span><span>Gift-box ready</span>
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <span class="hero__badge">★ 2,800+ happy stitchers</span>
+      {%- for block in section.blocks -%}
+        <div class="hero__slide {% if forloop.first %}is-active{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.alt }}">
+          {%- else -%}
+            <img src="{{ 'product-blossom-kit.jpg' | asset_url }}" alt="">
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+      <div class="hero__pill hero__pill--a">🪡 400 yr heritage</div>
+      <div class="hero__pill hero__pill--b">✦ Gifted 2,800×</div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Premium Gifting · Metro India" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Hand-stitched Sujni art kits — made by 200+ artisan women, gift-wrapped across metro India." },
+    { "type": "text", "id": "cities", "label": "City strip", "default": "DELHI · MUMBAI · BENGALURU · HYDERABAD · PUNE" },
+    { "type": "text", "id": "cta1_text", "label": "Primary CTA", "default": "Gift Someone Special" },
+    { "type": "text", "id": "cta1_price", "label": "Primary CTA price tag", "default": "from ₹799" },
+    { "type": "url", "id": "cta1_url", "label": "Primary CTA link" },
+    { "type": "text", "id": "cta2_text", "label": "Secondary CTA", "default": "See All Kits ↗" },
+    { "type": "url", "id": "cta2_url", "label": "Secondary CTA link" },
+    { "type": "range", "id": "interval", "label": "Slide interval (ms)", "min": 3000, "max": 8000, "step": 500, "default": 5000 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "alt", "label": "Alt text" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    { "name": "Hero", "blocks": [ { "type": "slide" }, { "type": "slide" }, { "type": "slide" }, { "type": "slide" } ] }
+  ]
+}
+{% endschema %}

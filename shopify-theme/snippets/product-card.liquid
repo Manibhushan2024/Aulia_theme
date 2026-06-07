@@ -1,0 +1,91 @@
+{%- comment -%}
+  Product card. Usage: {% render 'product-card', product: product %}
+  Mappings to Shopify:
+   - hover image  → product.images[1]
+   - badges       → product.tags ("Bestseller","New","Bundle") or metafield custom.badge
+   - tutorial pill→ metafield custom.tutorial_lessons (integer)
+   - low stock    → first available variant inventory_quantity <= 5
+   - swatches     → metafield custom.thread_swatches (list of color) — optional
+{%- endcomment -%}
+{% style %}
+  .pcard{position:relative;background:#fff;border:1px solid var(--grey-xlight);border-radius:18px;overflow:hidden;
+    transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;}
+  .pcard:hover{transform:translateY(-4px);box-shadow:0 20px 44px -26px rgba(80,50,20,.5);}
+  .pcard__media{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--cream-dark);display:block;}
+  .pcard__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .6s;}
+  .pcard__img--back{opacity:0;}
+  .pcard:hover .pcard__img--front{opacity:0;}
+  .pcard:hover .pcard__img--back{opacity:1;transform:scale(1.05);}
+  .pcard__badges{position:absolute;top:11px;left:11px;z-index:3;display:flex;flex-direction:column;gap:5px;}
+  .pcard__tut{position:absolute;left:11px;bottom:11px;z-index:3;display:inline-flex;align-items:center;gap:5px;
+    background:rgba(26,18,9,.78);backdrop-filter:blur(4px);color:#F4E9D6;font-size:10.5px;font-weight:600;
+    padding:5px 10px;border-radius:9999px;opacity:0;transform:translateY(4px);transition:all .25s;}
+  .pcard:hover .pcard__tut{opacity:1;transform:none;}
+  .pcard__tut svg{color:var(--gold-light);}
+  .pcard__wish{position:absolute;top:11px;right:11px;z-index:3;width:34px;height:34px;border-radius:50%;
+    background:rgba(255,255,255,.9);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;
+    color:var(--charcoal-mid);box-shadow:0 2px 8px rgba(0,0,0,.1);transition:all .2s;}
+  .pcard__wish:hover,.pcard__wish.is-on{color:var(--terracotta);}
+  .pcard__quick{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:11px;transform:translateY(120%);transition:transform .28s;}
+  .pcard:hover .pcard__quick{transform:none;}
+  .pcard__quickbtn{width:100%;background:var(--charcoal);color:var(--cream);border-radius:9999px;padding:11px;
+    font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;}
+  .pcard__quickbtn:hover{background:var(--gold-dark);}
+  .pcard__info{padding:14px 15px 16px;display:flex;flex-direction:column;gap:5px;}
+  .pcard__vendor{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);}
+  .pcard__title{font-family:var(--font-display);font-size:20px;line-height:1.1;color:var(--charcoal);}
+  .pcard__rating{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--grey);}
+  .pcard__price{display:flex;align-items:center;gap:8px;margin-top:2px;}
+  .pcard__price .cur{font-size:16px;font-weight:600;color:var(--charcoal);}
+  .pcard__price .cur.sale{color:var(--terracotta);}
+  .pcard__price .cmp{font-size:13px;color:var(--grey);text-decoration:line-through;}
+  .pcard__low{font-size:11px;font-weight:600;color:var(--terracotta);margin-left:auto;}
+  .pcard__swatches{display:flex;align-items:center;gap:7px;margin-top:9px;}
+  .pcard__sw{width:17px;height:17px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--grey-light);}
+{% endstyle %}
+
+{%- liquid
+  assign onsale = false
+  if product.compare_at_price > product.price
+    assign onsale = true
+  endif
+  assign v = product.selected_or_first_available_variant
+  assign lowstock = false
+  if v.inventory_management != blank and v.inventory_quantity > 0 and v.inventory_quantity <= 5
+    assign lowstock = true
+  endif
+  assign tut = product.metafields.custom.tutorial_lessons
+-%}
+
+<article class="pcard" data-cats="{{ product.tags | join: ',' | downcase }}" data-product-id="{{ product.id }}">
+  <a class="pcard__media" href="{{ product.url }}">
+    <img class="pcard__img pcard__img--front" src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy" width="600" height="800">
+    {%- if product.images[1] != blank -%}
+      <img class="pcard__img pcard__img--back" src="{{ product.images[1] | image_url: width: 600 }}" alt="" aria-hidden="true" loading="lazy" width="600" height="800">
+    {%- endif -%}
+    <div class="pcard__badges">
+      {%- if product.tags contains 'Bestseller' -%}<span class="badge badge--best">Bestseller</span>{%- endif -%}
+      {%- if product.tags contains 'New' -%}<span class="badge badge--new">New</span>{%- endif -%}
+      {%- if onsale -%}<span class="badge badge--sale">{{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}% Off</span>{%- endif -%}
+    </div>
+    {%- if tut != blank -%}<span class="pcard__tut">{% render 'icon', name: 'play', size: 11 %} {{ tut }} video lessons</span>{%- endif -%}
+  </a>
+  <button class="pcard__wish" data-wish="{{ product.id }}" aria-label="Save to wishlist">{% render 'icon', name: 'heart', size: 17 %}</button>
+  <div class="pcard__quick">
+    <product-form data-id="{{ v.id }}">
+      <button class="pcard__quickbtn" data-quick-add="{{ v.id }}">{% render 'icon', name: 'plus', size: 15 %} Add to Cart</button>
+    </product-form>
+  </div>
+  <div class="pcard__info">
+    <p class="pcard__vendor">{{ product.vendor | default: shop.name }}</p>
+    <h3 class="pcard__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <div class="pcard__rating">{% render 'rating-stars', rating: product.metafields.reviews.rating.value, size: 13 %}
+      {%- if product.metafields.reviews.rating_count -%}<span>({{ product.metafields.reviews.rating_count }})</span>{%- endif -%}
+    </div>
+    <div class="pcard__price">
+      <span class="cur {% if onsale %}sale{% endif %}">{{ product.price | money }}</span>
+      {%- if onsale -%}<span class="cmp">{{ product.compare_at_price | money }}</span>{%- endif -%}
+      {%- if lowstock -%}<span class="pcard__low">Only {{ v.inventory_quantity }} left</span>{%- endif -%}
+    </div>
+  </div>
+</article>

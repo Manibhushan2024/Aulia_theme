@@ -1,0 +1,26 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "🎁 TODAY ONLY — Free Needle Set on orders ₹1,499+",
+        "link_text": "Claim Now →"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {}
+    },
+    "cart-drawer": {
+      "type": "cart-drawer",
+      "settings": {}
+    },
+    "search-overlay": {
+      "type": "search-overlay",
+      "settings": {}
+    }
+  },
+  "order": ["announcement", "header", "cart-drawer", "search-overlay"]
+}

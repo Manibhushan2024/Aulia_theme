@@ -1,0 +1,10 @@
+{%- comment -%} Star rating — render N gold stars out of 5. Usage: {% render 'rating-stars', rating: 4.9, size: 14 %} {%- endcomment -%}
+{%- liquid
+  assign sz = size | default: 14
+  assign r = rating | default: 5 | round
+-%}
+<span class="stars" role="img" aria-label="{{ rating }} out of 5 stars">
+  {%- for i in (1..5) -%}
+    {%- if i <= r -%}{% render 'icon', name: 'star', size: sz, fill: '#C9A96E' %}{%- else -%}{% render 'icon', name: 'star', size: sz, fill: '#E2D9CB' %}{%- endif -%}
+  {%- endfor -%}
+</span>

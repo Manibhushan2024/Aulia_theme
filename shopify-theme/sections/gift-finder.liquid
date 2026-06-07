@@ -1,0 +1,80 @@
+{%- comment -%} Gift finder — occasion chips + budget slider → matched products (JS in theme.js) {%- endcomment -%}
+{% style %}
+  .giftfinder{background:linear-gradient(180deg,var(--cream),var(--blush));padding:clamp(48px,7vw,90px) clamp(18px,4vw,40px);}
+  .giftfinder__inner{max-width:920px;margin:0 auto;}
+  .giftfinder__head{text-align:center;margin-bottom:30px;}
+  .giftfinder__head .eyebrow{color:var(--terracotta);}
+  .giftfinder__title{font-size:clamp(28px,4vw,46px);color:var(--charcoal);margin:10px 0 8px;}
+  .giftfinder__title em{font-style:italic;color:var(--gold-dark);}
+  .giftfinder__sub{font-size:15px;color:var(--charcoal-mid);max-width:520px;margin:0 auto;}
+  .giftfinder__panel{background:#fff;border:1px solid var(--grey-xlight);border-radius:22px;padding:clamp(22px,3vw,34px);box-shadow:0 20px 50px -32px rgba(80,50,20,.5);}
+  .giftfinder__q{margin-bottom:24px;}
+  .giftfinder__label{display:block;font-size:14px;font-weight:600;color:var(--charcoal);margin-bottom:13px;}
+  .giftfinder__label strong{color:var(--gold-dark);}
+  .gf-occasions{display:flex;flex-wrap:wrap;gap:10px;}
+  .gf-occ{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border:1.5px solid var(--grey-light);border-radius:9999px;background:#fff;font-size:13px;font-weight:500;color:var(--charcoal-mid);}
+  .gf-occ.is-on{border-color:var(--gold);background:rgba(201,169,110,.1);color:var(--gold-dark);}
+  .gf-range{width:100%;accent-color:var(--gold-dark);height:6px;}
+  .gf-range__ends{display:flex;justify-content:space-between;font-size:11px;color:var(--grey);margin-top:6px;}
+  .gf-results{display:none;border-top:1px solid var(--grey-xlight);padding-top:22px;}
+  .gf-results.is-shown{display:block;}
+  .gf-matches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;}
+  .gf-match{display:flex;flex-direction:column;gap:6px;padding:12px;background:var(--cream);border:1px solid transparent;border-radius:14px;text-align:left;}
+  .gf-match:hover{background:#fff;border-color:var(--gold);}
+  .gf-match__img{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--cream-dark);}
+  .gf-match__img img{width:100%;height:100%;object-fit:cover;}
+  .gf-match__name{font-family:var(--font-display);font-size:17px;color:var(--charcoal);line-height:1.15;}
+  .gf-match__price{font-size:14px;font-weight:600;color:var(--charcoal);}
+  @media(max-width:640px){.gf-matches{grid-template-columns:1fr;}}
+{% endstyle %}
+
+{%- assign coll = collections[section.settings.collection] | default: collections.all -%}
+<section class="giftfinder" id="GiftFinder">
+  <div class="giftfinder__inner">
+    <div class="giftfinder__head">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="giftfinder__title">Find the <em>perfect</em> gift in 20 seconds</h2>
+      <p class="giftfinder__sub">{{ section.settings.subheading }}</p>
+    </div>
+    <div class="giftfinder__panel">
+      <div class="giftfinder__q">
+        <span class="giftfinder__label">1 · What's the occasion?</span>
+        <div class="gf-occasions">
+          {%- assign occs = 'Birthday|🎂,Anniversary|💍,Wedding|🤍,Diwali|🪔,Housewarming|🏡,Just Because|✨' | split: ',' -%}
+          {%- for o in occs -%}{%- assign parts = o | split: '|' -%}
+            <button class="gf-occ" data-occasion="{{ parts[0] | downcase }}"><span>{{ parts[1] }}</span>{{ parts[0] }}</button>
+          {%- endfor -%}
+        </div>
+      </div>
+      <div class="giftfinder__q">
+        <span class="giftfinder__label">2 · Budget: up to <strong class="gf-budget-val">₹2,500</strong></span>
+        <input class="gf-range" type="range" min="999" max="3999" step="100" value="2500">
+        <div class="gf-range__ends"><span>₹999</span><span>₹3,999</span></div>
+      </div>
+      <div class="gf-results">
+        <div class="gf-matches">
+          {%- for product in coll.products limit: 12 -%}
+            <a class="gf-match" href="{{ product.url }}" data-price="{{ product.price | divided_by: 100 }}" data-occasions="{{ product.metafields.custom.occasions | downcase }}">
+              <span class="gf-match__img"><img src="{{ product.featured_image | image_url: width: 240 }}" alt="{{ product.title | escape }}"></span>
+              <span class="gf-match__name">{{ product.title }}</span>
+              <span class="gf-match__price">{{ product.price | money }}</span>
+            </a>
+          {%- endfor -%}
+        </div>
+        <a class="btn btn--gold" href="{{ collections[section.settings.gift_collection].url | default: routes.all_products_collection_url }}">Browse all gifts →</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Gift finder",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Anti-Amazon Gift" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Tell us the occasion and budget — we'll match a handmade piece they'll actually keep." },
+    { "type": "collection", "id": "collection", "label": "Source collection (pool of products)" },
+    { "type": "collection", "id": "gift_collection", "label": "\"Browse all gifts\" links to" }
+  ],
+  "presets": [ { "name": "Gift finder" } ]
+}
+{% endschema %}

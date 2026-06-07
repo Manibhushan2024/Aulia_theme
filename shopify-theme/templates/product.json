@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-product", "settings": {} },
+    "reviews": { "type": "reviews", "settings": { "heading": "What gifters say" } }
+  },
+  "order": ["main", "reviews"]
+}

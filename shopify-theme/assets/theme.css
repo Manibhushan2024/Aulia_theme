@@ -1,0 +1,86 @@
+/* ============================================================
+   Aurilio Rituals — Shopify theme · global tokens + base
+   Ported from the prototype (kit.css / kit-light.css).
+   ============================================================ */
+:root{
+  --gold:#C9A96E; --gold-light:#E2C99E; --gold-dark:#A07842;
+  --terracotta:#C47A55;
+  --cream:#FAF6F0; --cream-dark:#EFE9DE;
+  --charcoal:#2C2C2C; --charcoal-mid:#444; --grey:#8E8E8E;
+  --grey-light:#D4D0CB; --grey-xlight:#F2EFE9; --white:#fff;
+  --ink:#100C06; --ink-2:#1A1209; --ink-3:#1E1A16; --ink-4:#2A2520;
+  --muted-ed:#C4B89F; --muted-ed-2:#8A7E6B;
+  --sky:#6FA0C4; --sky-deep:#4E83AD; --sky-tint:#EAF3F8; --sky-tint-2:#DCEBF4;
+  --blush:#FBEEE6; --mint:#EAF4EE; --success:#1F8A5B;
+
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+
+  --shadow-sm:0 1px 3px rgba(80,50,20,.08);
+  --shadow-md:0 8px 24px -12px rgba(80,50,20,.3);
+  --shadow-lg:0 24px 60px -28px rgba(80,50,20,.5);
+  --shadow-gold:0 8px 24px -10px rgba(201,169,110,.55);
+
+  --wrap:1280px;
+  --radius:16px; --radius-pill:9999px;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;font-family:var(--font-body);color:var(--charcoal);background:var(--cream);
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:300;letter-spacing:-.01em;line-height:1.1;}
+p{margin:0;}
+ul{margin:0;padding:0;list-style:none;}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,4vw,40px);}
+.eyebrow{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);}
+.section{padding:clamp(48px,7vw,90px) 0;}
+
+/* ── buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-size:14px;font-weight:600;letter-spacing:.01em;padding:14px 26px;border-radius:var(--radius-pill);
+  border:1.5px solid transparent;transition:transform .15s,background .2s,box-shadow .2s,color .2s;white-space:nowrap;}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(0);}
+.btn--gold{background:var(--gold);color:var(--charcoal);border-color:var(--gold);}
+.btn--gold:hover{background:var(--gold-dark);border-color:var(--gold-dark);color:var(--cream);box-shadow:var(--shadow-gold);}
+.btn--primary{background:var(--charcoal);color:var(--cream);border-color:var(--charcoal);}
+.btn--primary:hover{background:var(--gold-dark);border-color:var(--gold-dark);box-shadow:var(--shadow-gold);}
+.btn--outline{background:transparent;color:var(--charcoal);border-color:var(--grey-light);}
+.btn--outline:hover{border-color:var(--gold);color:var(--gold-dark);}
+.btn--ghost-light{background:transparent;color:var(--charcoal);border-color:var(--charcoal);}
+.btn--ghost-light:hover{background:var(--charcoal);color:var(--cream);}
+.btn .pricetag{font-size:11px;background:rgba(0,0,0,.12);padding:3px 9px;border-radius:var(--radius-pill);font-weight:600;}
+.btn--gold:hover .pricetag{background:rgba(255,255,255,.18);}
+
+/* ── badges ── */
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 10px;border-radius:var(--radius-pill);}
+.badge--best{background:var(--gold);color:var(--charcoal);}
+.badge--new{background:var(--mint);color:var(--success);}
+.badge--sale,.badge--bundle{background:var(--terracotta);color:#fff;}
+
+/* ── stars ── */
+.stars{display:inline-flex;gap:1px;vertical-align:middle;}
+.stars svg{width:14px;height:14px;}
+
+/* ── reduced motion ── */
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important;}}
+
+/* ── FESTIVE (Diwali) MODE — sitewide token + accent overrides ── */
+.festive{--gold:#D4942F;--gold-light:#F0C074;--gold-dark:#A86A1E;}
+.festive .hero--light{background:
+  radial-gradient(110% 120% at 88% 0%,#FFEFD6 0%,transparent 55%),
+  radial-gradient(90% 100% at 0% 100%,#F6D9C4 0%,transparent 55%),
+  linear-gradient(165deg,#FFFBF2 0%,#FBEFD9 55%,#F6E2C6 100%);}
+.festive .announce{background:linear-gradient(90deg,#3a1f0a,#5a2e0e);color:#FFE9C7;}
+.festive .ed-festive{color:#D4942F;}
+
+/* ── skip link ── */
+.skip-link{position:absolute;left:-999px;top:0;background:var(--charcoal);color:#fff;padding:10px 16px;z-index:9999;}
+.skip-link:focus{left:8px;top:8px;border-radius:8px;}

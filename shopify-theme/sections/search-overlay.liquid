@@ -1,0 +1,42 @@
+{%- comment -%} Search overlay — predictive-ready search + suggested collections {%- endcomment -%}
+{% style %}
+  .search-ov{position:fixed;inset:0;z-index:2400;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;}
+  .search-ov.is-open{opacity:1;visibility:visible;}
+  .search-ov__scrim{position:absolute;inset:0;background:rgba(28,18,8,.45);}
+  .search-ov__panel{position:relative;max-width:680px;margin:8vh auto 0;background:var(--cream);border-radius:20px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.5);}
+  .search-ov__bar{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--grey-xlight);color:var(--grey);}
+  .search-ov__input{flex:1;border:none;outline:none;background:transparent;font-family:var(--font-body);font-size:17px;color:var(--charcoal);}
+  .search-ov__body{padding:18px 20px 24px;}
+  .search-ov__label{font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:11px;}
+  .search-ov__chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .search-chip{padding:8px 14px;border:1px solid var(--grey-light);border-radius:9999px;background:#fff;font-size:13px;color:var(--charcoal-mid);}
+  .search-chip:hover{border-color:var(--gold);color:var(--gold-dark);}
+  .search-ov__cols{display:flex;flex-wrap:wrap;gap:8px;}
+  .search-col{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid var(--grey-light);border-radius:12px;background:#fff;font-size:13px;font-weight:500;color:var(--charcoal);}
+  .search-col:hover{border-color:var(--gold);}
+{% endstyle %}
+<div class="search-ov" id="SearchOverlay">
+  <div class="search-ov__scrim" data-close-search></div>
+  <div class="search-ov__panel">
+    <form class="search-ov__bar" action="{{ routes.search_url }}" method="get" role="search">
+      {% render 'icon', name: 'search', size: 20 %}
+      <input class="search-ov__input" type="search" name="q" placeholder="Search kits, hoops, gifts…" autocomplete="off">
+      <button type="button" class="ed-ic" data-close-search aria-label="Close">{% render 'icon', name: 'close', size: 20 %}</button>
+    </form>
+    <div class="search-ov__body">
+      <p class="search-ov__label">Popular searches</p>
+      <div class="search-ov__chips">
+        {%- assign pops = 'Blossom kit,Ganesha hoop,Gift for two,Diwali gift' | split: ',' -%}
+        {%- for p in pops -%}<a class="search-chip" href="{{ routes.search_url }}?q={{ p | url_encode }}">{{ p }}</a>{%- endfor -%}
+      </div>
+      <p class="search-ov__label">Collections</p>
+      <div class="search-ov__cols">
+        {%- assign cols = 'Starter Kits,Gift Sets,Sacred Art,Heritage,Sale' | split: ',' -%}
+        {%- for c in cols -%}<a class="search-col" href="{{ routes.search_url }}?q={{ c | url_encode }}&type=product">{{ c }}</a>{%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{ "name": "Search overlay", "settings": [] }
+{% endschema %}

@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": {} },
+    "trust-bar": { "type": "trust-bar", "settings": {} },
+    "marquee": { "type": "marquee", "settings": {} },
+    "collection-slider": { "type": "collection-slider", "settings": {} },
+    "product-grid": { "type": "product-grid", "settings": {} },
+    "how-it-works": { "type": "how-it-works", "settings": {} },
+    "gift-finder": { "type": "gift-finder", "settings": {} },
+    "ritual-finder": { "type": "ritual-finder", "settings": {} },
+    "reviews": { "type": "reviews", "settings": {} },
+    "ugc-wall": { "type": "ugc-wall", "settings": {} },
+    "our-story": { "type": "our-story", "settings": {} },
+    "impact-strip": { "type": "impact-strip", "settings": {} }
+  },
+  "order": [
+    "hero",
+    "trust-bar",
+    "marquee",
+    "collection-slider",
+    "product-grid",
+    "how-it-works",
+    "gift-finder",
+    "ritual-finder",
+    "reviews",
+    "ugc-wall",
+    "our-story",
+    "impact-strip"
+  ]
+}
